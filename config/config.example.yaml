@@ -1,0 +1,24 @@
+# 复制为 config.yaml 后填写真实值（config.yaml 已 gitignore，不进仓库）
+base_url: http://localhost:8080/api
+
+accounts:
+  admin:    { username: admin,    password: "<你的admin密码>" }
+  care01:   { username: care01,   password: "<你的care01密码>" }
+  care02:   { username: care02,   password: "<你的care02密码>" }
+  family01: { username: family01, password: "<你的family01密码>" }
+  hlyb:     { username: "hlyb@79850", password: "123456" }   # 首登强制改密账号，seed 复位后可用
+
+db:
+  host: 127.0.0.1
+  port: 3306
+  user: root
+  password: "<你的MySQL密码>"
+  database: elderly_care
+  charset: utf8mb4
+
+reset:
+  cleanup_sql: G:\TJU-ELM\testing-portfolio\02-测试数据\cleanup_test_data.sql
+  seed_sql: G:\TJU-ELM\testing-portfolio\02-测试数据\seed_test_data.sql
+
+# Allure CLI 可执行文件（生成 HTML 报告用；不装则只产原始数据）
+allure_bin: "<你的allure.bat路径，如 G:\\tools\\allure-2.34.1\\bin\\allure.bat>"
