@@ -24,6 +24,7 @@ Excel 一行 = 一条用例，runner 对每条用例走六步：
 
 ```
 data/       用例表（19 列 schema；run 列开关）
+data/sql/   基线重置脚本（cleanup / seed，每轮跑前自动执行）
 utils/      工具层（读 Excel / 配置 / 日志 / 数据库 / 断言与渲染 / Allure 元信息）
 testcases/  runner（六步编排）
 conftest.py 夹具（配置 / 数据库 / 日志 / 三角色预登录变量池 / 每轮基线重置）

@@ -17,8 +17,8 @@ db:
   charset: utf8mb4
 
 reset:
-  cleanup_sql: G:\TJU-ELM\testing-portfolio\02-测试数据\cleanup_test_data.sql
-  seed_sql: G:\TJU-ELM\testing-portfolio\02-测试数据\seed_test_data.sql
+  cleanup_sql: data/sql/cleanup_test_data.sql   # 相对路径以项目根为基准（脚本已随仓库提供）
+  seed_sql: data/sql/seed_test_data.sql
 
 # Allure CLI 可执行文件（生成 HTML 报告用；不装则只产原始数据）
 allure_bin: "<你的allure.bat路径，如 G:\\tools\\allure-2.34.1\\bin\\allure.bat>"

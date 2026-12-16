@@ -1,6 +1,10 @@
 # ./utils/db_utils.py
 """MySQL 辅助：L4 数据库断言 + 基线重置脚本执行（pymysql）。"""
+import os
+
 import pymysql
+
+from utils.config_utils import PROJECT_ROOT
 
 
 class DbHelper:
@@ -27,7 +31,10 @@ class DbHelper:
             return cur.fetchone()
 
     def run_script(self, path):
-        """执行 .sql 脚本：去注释行后按 ';' 切分逐条执行（脚本内无存储过程，可安全切分）。"""
+        """执行 .sql 脚本：去注释行后按 ';' 切分逐条执行（脚本内无存储过程，可安全切分）。
+        相对路径以项目根为基准——保证仓库 clone 到任何机器都能跑（自包含）。"""
+        if not os.path.isabs(path):
+            path = os.path.join(PROJECT_ROOT, path)
         with open(path, encoding="utf-8") as f:
             lines = [ln for ln in f.read().splitlines() if not ln.strip().startswith("--")]
         statements = [s.strip() for s in "\n".join(lines).split(";") if s.strip()]
